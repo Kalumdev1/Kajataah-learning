@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kajatah — Anglais & Culture du Monde</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --gold:#C9A84C;--gold-light:#E8D5A3;--dark:#0D0D0D;--surface:#161616;
+  --surface2:#1E1E1E;--surface3:#252525;--text:#F0EDE8;--muted:#888;
+  --border:#2A2A2A;--blue:#4A90D9;--blue-light:#89B4E8;--teal:#2D9B8A;
+  --teal-light:#5CC8B5;--rose:#C97B84;--green:#52B788;--purple:#9B72CF;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--dark);color:var(--text);min-height:100vh}
+.app{max-width:680px;margin:0 auto;padding:0 0 60px}
+
+/* HERO */
+.hero{padding:28px 20px 20px;border-bottom:0.5px solid var(--border)}
+.site-tabs{display:flex;gap:6px;margin-bottom:18px}
+.site-tab{flex:1;padding:10px;border:0.5px solid var(--border);border-radius:10px;
+  font-size:13px;cursor:pointer;text-align:center;background:transparent;
+  color:var(--muted);font-family:'DM Sans',sans-serif;transition:all .2s;line-height:1.4}
+.site-tab.active{border-color:var(--gold);color:var(--gold);background:rgba(201,168,76,.08);font-weight:500}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;line-height:1.2}
+.hero-sub{font-size:13px;color:var(--muted);margin-top:4px}
+.hero-badge{display:inline-block;font-size:11px;padding:3px 10px;border-radius:20px;margin-top:10px}
+
+/* NAV */
+.nav{display:flex;gap:4px;padding:14px 20px 0;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav-btn{flex-shrink:0;padding:7px 14px;border:0.5px solid var(--border);border-radius:20px;
+  font-size:12px;cursor:pointer;background:transparent;color:var(--muted);
+  font-family:'DM Sans',sans-serif;transition:all .2s}
+.nav-btn.active{color:var(--dark);border-color:transparent;font-weight:500}
+.nav-btn:hover{color:var(--text)}
+
+/* SITE A nav active */
+.site-a .nav-btn.active{background:var(--blue)}
+.site-b .nav-btn.active{background:var(--teal)}
+
+/* PAGES */
+.page{display:none;padding:20px}
+.page.active{display:block}
+.sec-title{font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--gold);margin-bottom:14px;font-weight:600}
+
+/* CARDS */
+.card{background:var(--surface);border:0.5px solid var(--border);border-radius:12px;padding:16px;margin-bottom:10px}
+.card-sm{background:var(--surface2);border:0.5px solid var(--border);border-radius:8px;padding:12px;margin-bottom:8px}
+
+/* LEVEL TABS */
+.level-tabs{display:flex;gap:4px;margin-bottom:14px;flex-wrap:wrap}
+.lvl-tab{padding:6px 12px;border:0.5px solid var(--border);border-radius:20px;font-size:12px;
+  cursor:pointer;background:transparent;color:var(--muted);font-family:'DM Sans',sans-serif}
+.lvl-tab.active{background:var(--blue);color:white;border-color:var(--blue)}
+.lvl-panel{display:none}
+.lvl-panel.open{display:block}
+
+/* ROWS */
+.row-item{display:flex;gap:12px;padding:10px 0;border-bottom:0.5px solid var(--border);align-items:flex-start;font-size:13px;color:var(--text);line-height:1.5}
+.row-item:last-child{border-bottom:none}
+.row-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:5px}
+.row-label{font-size:12px;padding:2px 8px;border-radius:10px;flex-shrink:0;margin-top:2px}
+
+/* TIME BLOCKS */
+.time-block{display:flex;gap:12px;padding:8px 0;border-bottom:0.5px solid var(--border);align-items:flex-start}
+.time-block:last-child{border-bottom:none}
+.tb-time{font-size:11px;color:var(--blue);min-width:50px;font-weight:500;padding-top:2px}
+.tb-act{font-size:13px;color:var(--text);line-height:1.5}
+
+/* RESOURCE CARDS */
+.res-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.res-card{background:var(--surface2);border:0.5px solid var(--border);border-radius:10px;padding:12px}
+.res-name{font-size:13px;font-weight:500;color:var(--text);margin-bottom:4px}
+.res-desc{font-size:11px;color:var(--muted);line-height:1.5}
+.res-tag{font-size:10px;padding:2px 7px;border-radius:10px;display:inline-block;margin-top:6px}
+.tag-free{background:#1a3a2a;color:#52B788}
+.tag-app{background:#1a1a3a;color:#8B9FE8}
+.tag-yt{background:#3a1a1a;color:#E88B8B}
+.tag-site{background:#2a2a1a;color:#C9A84C}
+
+/* VOCAB */
+.vocab-card{background:var(--surface2);border:0.5px solid var(--border);border-radius:10px;padding:14px;margin-bottom:8px}
+.vocab-en{font-size:16px;font-weight:500;color:var(--blue-light);font-family:'Cormorant Garamond',serif}
+.vocab-fr{font-size:13px;color:var(--muted);margin-top:2px}
+.vocab-ex{font-size:12px;color:var(--text);margin-top:6px;font-style:italic;border-left:2px solid var(--border);padding-left:8px}
+
+/* PROGRESS */
+.prog-bar-wrap{height:4px;background:var(--surface3);border-radius:2px;overflow:hidden;margin-top:6px}
+.prog-fill{height:100%;border-radius:2px;transition:width .5s ease}
+.prog-label{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:4px}
+
+/* CULTURE CARDS */
+.culture-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.culture-card{background:var(--surface2);border:0.5px solid var(--border);border-radius:10px;padding:14px;cursor:pointer;transition:border-color .2s}
+.culture-card:hover{border-color:var(--teal)}
+.culture-icon{font-size:20px;margin-bottom:6px}
+.culture-name{font-size:13px;font-weight:500;color:var(--text)}
+.culture-sub{font-size:11px;color:var(--muted);margin-top:2px}
+
+/* JOURNAL */
+.journal-area{width:100%;background:var(--surface2);border:0.5px solid var(--border);
+  border-radius:8px;padding:12px;color:var(--text);font-family:'DM Sans',sans-serif;
+  font-size:13px;resize:none;min-height:100px;line-height:1.6;margin-bottom:10px}
+.journal-area:focus{outline:none;border-color:var(--gold)}
+.journal-area::placeholder{color:var(--muted)}
+
+/* BUTTONS */
+.btn-gold{background:var(--gold);color:var(--dark);border:none;padding:9px 20px;
+  border-radius:20px;font-size:13px;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:500}
+.btn-blue{background:var(--blue);color:white;border:none;padding:9px 20px;
+  border-radius:20px;font-size:13px;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:500}
+.btn-teal{background:var(--teal);color:white;border:none;padding:9px 20px;
+  border-radius:20px;font-size:13px;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:500}
+.btn-outline{background:transparent;color:var(--muted);border:0.5px solid var(--border);padding:7px 16px;
+  border-radius:20px;font-size:12px;cursor:pointer;font-family:'DM Sans',sans-serif}
+
+/* CHECKLIST */
+.check-item{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:0.5px solid var(--border)}
+.check-item:last-child{border-bottom:none}
+.check-box{width:20px;height:20px;border-radius:4px;border:1.5px solid var(--border);
+  cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  margin-top:1px;transition:all .2s}
+.check-box.done{background:var(--blue);border-color:var(--blue)}
+.check-box.done::after{content:'✓';font-size:11px;color:white;font-weight:700}
+.check-text{font-size:13px;color:var(--text);line-height:1.5;flex:1}
+.check-text.done{text-decoration:line-through;color:var(--muted)}
+
+/* QUIZ */
+.quiz-q{font-size:15px;color:var(--text);margin-bottom:14px;line-height:1.6;font-family:'Cormorant Garamond',serif}
+.quiz-opts{display:flex;flex-direction:column;gap:8px}
+.quiz-opt{padding:10px 14px;border:0.5px solid var(--border);border-radius:8px;
+  font-size:13px;cursor:pointer;background:transparent;color:var(--text);
+  font-family:'DM Sans',sans-serif;text-align:left;transition:all .2s}
+.quiz-opt:hover{border-color:var(--blue);color:var(--blue-light)}
+.quiz-opt.correct{border-color:var(--green);background:rgba(82,183,136,.1);color:var(--green)}
+.quiz-opt.wrong{border-color:#E24B4A;background:rgba(226,75,74,.1);color:#E88B8B}
+
+/* STAT */
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.stat-card{background:var(--surface);border:0.5px solid var(--border);border-radius:10px;padding:12px;text-align:center}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600}
+.stat-label{font-size:10px;color:var(--muted);margin-top:2px}
+
+input[type=range]{width:100%;accent-color:var(--blue)}
+</style>
+</head>
+<body>
+<div class="app" id="main-app">
+
+  <!-- SITE SWITCHER -->
+  <div class="hero">
+    <div class="site-tabs">
+      <button class="site-tab active" id="tab-a" onclick="switchSite('a')">
+        🇬🇧 Anglais<br><span style="font-size:10px;opacity:.7">3 à 9 mois</span>
+      </button>
+      <button class="site-tab" id="tab-b" onclick="switchSite('b')">
+        🌍 Culture & Communication<br><span style="font-size:10px;opacity:.7">Polyglotte du monde</span>
+      </button>
+    </div>
+    <div id="hero-content"></div>
+  </div>
+
+  <div class="nav" id="main-nav"></div>
+  <div id="pages-container"></div>
+</div>
+
+<script>
+// ============ STATE ============
+let appState = {
+  site: 'a',
+  checks: {},
+  progress: {listening:0,speaking:0,reading:0,writing:0,grammar:0,vocab:0},
+  cProgress: {histoire:0,geo:0,science:0,art:0,economie:0,philo:0},
+  journal: [],
+  quizScore: 0,
+  quizTotal: 0,
+  streak: 0,
+  wordsLearned: 0
+};
+function save(){try{localStorage.setItem('kajatah_learn',JSON.stringify(appState));}catch(e){}}
+function load(){try{const s=localStorage.getItem('kajatah_learn');if(s)appState=JSON.parse(s);}catch(e){}}
+
+// ============ SITE SWITCHER ============
+function switchSite(s){
+  appState.site=s;save();
+  document.getElementById('tab-a').classList.toggle('active',s==='a');
+  document.getElementById('tab-b').classList.toggle('active',s==='b');
+  document.getElementById('main-app').className='app site-'+(s==='a'?'a':'b');
+  if(s==='a') renderSiteA();
+  else renderSiteB();
+}
+
+// ============ SHARED ============
+function showPage(id,btn,prefix){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+function showLevel(id,btn){
+  document.querySelectorAll('.lvl-panel').forEach(p=>p.classList.remove('open'));
+  document.querySelectorAll('.lvl-tab').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('open');
+  btn.classList.add('active');
+}
+
+// ============ SITE A — ANGLAIS ============
+function renderSiteA(){
+  document.getElementById('hero-content').innerHTML=`
+    <div class="hero-title" style="color:var(--blue-light)">Apprendre l'anglais</div>
+    <div class="hero-sub">De débutante à courante — 9 mois de progression structurée</div>
+    <span class="hero-badge" style="background:rgba(74,144,217,.15);color:var(--blue-light);border:0.5px solid var(--blue)">Niveau actuel : Débutante A1 → A2</span>`;
+
+  document.getElementById('main-nav').innerHTML=`
+    <button class="nav-btn active" onclick="showPage('a-plan',this,'a')">Plan</button>
+    <button class="nav-btn" onclick="showPage('a-daily',this,'a')">Routine</button>
+    <button class="nav-btn" onclick="showPage('a-ressources',this,'a')">Ressources</button>
+    <button class="nav-btn" onclick="showPage('a-vocab',this,'a')">Vocabulaire</button>
+    <button class="nav-btn" onclick="showPage('a-quiz',this,'a')">Quiz</button>
+    <button class="nav-btn" onclick="showPage('a-progress',this,'a')">Progrès</button>`;
+
+  document.getElementById('pages-container').innerHTML=`
+    ${pageAPlan()}${pageADaily()}${pageARessources()}${pageAVocab()}${pageAQuiz()}${pageAProgress()}`;
+
+  document.getElementById('a-plan').classList.add('active');
+  renderAVocab();renderAQuiz();renderAProgress();renderAChecks();
+}
+
+function pageAPlan(){return `<div id="a-plan" class="page">
+  <div class="sec-title">Plan 9 mois — A1 à C1</div>
+  <div class="level-tabs">
+    <button class="lvl-tab active" onclick="showLevel('lv1',this)">Mois 1-2 · A1</button>
+    <button class="lvl-tab" onclick="showLevel('lv2',this)">Mois 3-4 · A2</button>
+    <button class="lvl-tab" onclick="showLevel('lv3',this)">Mois 5-6 · B1</button>
+    <button class="lvl-tab" onclick="showLevel('lv4',this)">Mois 7-8 · B2</button>
+    <button class="lvl-tab" onclick="showLevel('lv5',this)">Mois 9 · C1</button>
+  </div>
+
+  <div id="lv1" class="lvl-panel open">
+    <div class="card-sm" style="margin-bottom:10px">
+      <span style="font-family:'Cormorant Garamond',serif;font-size:16px;color:var(--blue-light)">A1 — Les fondations</span><br>
+      <span style="font-size:12px;color:var(--muted)">Alphabet, sons, bases de la grammaire, 300 mots essentiels</span>
+    </div>
+    <div class="card">
+      <div class="row-item"><div class="row-dot" style="background:var(--blue)"></div><span>Alphabet et phonétique anglaise — les sons qui n'existent pas en français (th, w, r)</span></div>
+      <div class="row-item"><div class="row-dot" style="background:var(--blue)"></div><span>Les 100 mots les plus utilisés en anglais — apprendre 5 par jour</span></div>
+      <div class="row-item"><div class="row-dot" style="background:var(--blue)"></div><span>Grammaire : I am / You are / He is — le présent simple</span></div>
+      <div class="row-item"><div class="row-dot" style="background:var(--blue)"></div><span>Se présenter, parler de sa famille, de sa ville</span></div>
+      <div class="row-item"><div class="row-dot" style="background:var(--blue)"></div><span>Nombres, couleurs, jours, mois, heures</span></div>
+      <div class="row-item"><div class="row-dot" style="background:var(--blue)"></div><span>Ressource principale : Duolingo + BBC Learning English</span></div>
+      <div class="row-item"><div class="row-dot" style="background:var(--green)"></div><span>Objectif fin mois 2 : comprendre et dire 300 mots, se présenter en 5 phrases</span></div>
+    </div>
+  </div>
+
+  <div id="lv2" class="lvl-panel">
+    <div class="card-sm" style="margin-bottom:10px">
+      <span style="font-family:'Cormorant Garamond',serif;font-size:16px;color:var(--blue-light)">A2 — La communication basique</span><br>
+      <span style="font-size:12px;color:var(--muted)">600 mots, conversations du quotidien, temps du passé</span>
+    </div>
+    <div class="card">
+      <div class="row-item"><div class="row-dot" style="background:var(--blue)"></div><span>Le passé simple (Simple Past) : I went, I saw, I did</span></div>
+      <div class="row-item"><div class="row-dot" style="background:var(--blue)"></div><span>Le futur simple : I will / I'm going to</span></div>
+      <div class="row-item"><div class="row-dot" style="background:var(--blue)"></div><span>Les questions : Where? When? Why? How much?</span></div>
+      <div class="row-item"><div class="row-dot" style="background:var(--blue)"></div><span>Vocabulaire : shopping, transport, santé, restaurant, voyages</span></div>
+      <div class="row-item"><div class="row-dot" style="background:var(--blue)"></div><span>Commencer à regarder des vidéos YouTube en anglais avec sous-titres anglais</span></div>
+      <div class="row-item"><div class="row-dot" style="background:var(--green)"></div><span>Objectif fin mois 4 : tenir une conversation simple de 2-3 minutes</span></div>
+    </div>
+  </div>
+
+  <div id="lv3" class="lvl-panel">
+    <div class="card-sm" style="margin-bottom:10px">
+      <span style="font-family:'Cormorant Garamond',serif;font-size:16px;color:var(--blue-light)">B1 — L'indépendance</span><br>
+      <span style="font-size:12px;color:var(--muted)">1200 mots, comprendre l'essentiel, s'exprimer sur des sujets familiers</span>
+    </div>
+    <div class="card">
+      <div class="row-item"><div class="row-dot" style="background:var(--blue)"></div><span>Present Perfect : I have been, I have done — très utilisé en anglais</span></div>
+      <div class="row-item"><div class="row-dot" style="background:var(--blue)"></div><span>Les conditionnels : If I were you... / If I had...</span></div>
+      <div class="row-item"><div class="row-dot" style="background:var(--blue)"></div><span>Écoute : podcasts lents (VOA Learning English, 6 Minute English BBC)</span></div>
+      <div class="row-item"><div class="row-dot" style="background:var(--blue)"></div><span>Lecture : articles simples en anglais sur des sujets qui t'intéressent (mode, tech)</span></div>
+      <div class="row-item"><div class="row-dot" style="background:var(--blue)"></div><span>Commencer à écrire un journal en anglais — 3 phrases par jour minimum</span></div>
+      <div class="row-item"><div class="row-dot" style="background:var(--green)"></div><span>Objectif fin mois 6 : comprendre un film simple avec sous-titres anglais</span></div>
+    </div>
+  </div>
+
+  <div id="lv4" class="lvl-panel">
+    <div class="card-sm" style="margin-bottom:10px">
+      <span style="font-family:'Cormorant Garamond',serif;font-size:16px;color:var(--blue-light)">B2 — La fluidité</span><br>
+      <span style="font-size:12px;color:var(--muted)">2000 mots, comprendre des sujets complexes, s'exprimer avec aisance</span>
+    </div>
+    <div class="card">
+      <div class="row-item"><div class="row-dot" style="background:var(--blue)"></div><span>Grammaire avancée : passive voice, reported speech, modal verbs</span></div>
+      <div class="row-item"><div class="row-dot" style="background:var(--blue)"></div><span>Regarder des séries sans sous-titres : commencer par Friends, The Crown</span></div>
+      <div class="row-item"><div class="row-dot" style="background:var(--blue)"></div><span>Parler de sujets complexes : technologie, société, culture africaine en anglais</span></div>
+      <div class="row-item"><div class="row-dot" style="background:var(--blue)"></div><span>Pratiquer l'oral : applications Tandem ou HelloTalk pour parler avec des natifs</span></div>
+      <div class="row-item"><div class="row-dot" style="background:var(--green)"></div><span>Objectif fin mois 8 : regarder une série entière sans sous-titres</span></div>
+    </div>
+  </div>
+
+  <div id="lv5" class="lvl-panel">
+    <div class="card-sm" style="margin-bottom:10px">
+      <span style="font-family:'Cormorant Garamond',serif;font-size:16px;color:var(--blue-light)">C1 — La maîtrise</span><br>
+      <span style="font-size:12px;color:var(--muted)">3000+ mots, s'exprimer avec précision et spontanéité</span>
+    </div>
+    <div class="card">
+      <div class="row-item"><div class="row-dot" style="background:var(--gold)"></div><span>Lire des articles tech, des livres simples en anglais — sans dictionnaire</span></div>
+      <div class="row-item"><div class="row-dot" style="background:var(--gold)"></div><span>Écrire des emails professionnels, des posts LinkedIn en anglais</span></div>
+      <div class="row-item"><div class="row-dot" style="background:var(--gold)"></div><span>Faire une présentation de 5 minutes en anglais sur ton domaine</span></div>
+      <div class="row-item"><div class="row-dot" style="background:var(--gold)"></div><span>Passer le test TOEIC ou IELTS — certif officielle pour ton CV</span></div>
+      <div class="row-item"><div class="row-dot" style="background:var(--green)"></div><span>Objectif fin mois 9 : certif TOEIC 750+ ou IELTS 6.0+</span></div>
+    </div>
+  </div>
+</div>`;}
+
+function pageADaily(){return `<div id="a-daily" class="page">
+  <div class="sec-title">Ma routine quotidienne anglais</div>
+  <div class="card" style="margin-bottom:12px">
+    <div style="font-size:13px;color:var(--muted);margin-bottom:12px;font-style:italic">1h30 par jour — divisée en 4 blocs</div>
+    <div class="time-block"><span class="tb-time">Matin</span><span class="tb-act"><strong style="color:var(--blue-light)">20 min</strong> — Duolingo + 5 nouveaux mots dans ton cahier. Toujours le matin à jeun, c'est là que le cerveau retient le mieux.</span></div>
+    <div class="time-block"><span class="tb-time">Matinée</span><span class="tb-act"><strong style="color:var(--blue-light)">30 min</strong> — Grammaire + exercices écrits. freeCodeCamp, BBC Learning English, ou ton cahier de grammaire.</span></div>
+    <div class="time-block"><span class="tb-time">Après-midi</span><span class="tb-act"><strong style="color:var(--blue-light)">30 min</strong> — Écoute active. Podcast, série, vidéo YouTube en anglais. Pas de traduction — immersion totale.</span></div>
+    <div class="time-block"><span class="tb-time">Soir</span><span class="tb-act"><strong style="color:var(--blue-light)">10 min</strong> — Journal en anglais. 3 phrases minimum sur ta journée. Même si c'est simple.</span></div>
+  </div>
+
+  <div class="sec-title">Checklist hebdomadaire</div>
+  <div class="card" id="week-checks"></div>
+  <div style="margin-top:10px;display:flex;gap:8px">
+    <button class="btn-outline" onclick="resetChecks()">Réinitialiser la semaine</button>
+  </div>
+</div>`;}
+
+function pageARessources(){return `<div id="a-ressources" class="page">
+  <div class="sec-title">Mes ressources gratuites</div>
+
+  <div style="font-size:12px;color:var(--muted);margin-bottom:10px;font-weight:500">APPLICATIONS</div>
+  <div class="res-grid">
+    <div class="res-card"><div class="res-name">Duolingo</div><div class="res-desc">20 min/jour pour construire des habitudes. Parfait pour le vocabulaire et les bases.</div><span class="res-tag tag-free">Gratuit</span> <span class="res-tag tag-app">App</span></div>
+    <div class="res-card"><div class="res-name">Anki</div><div class="res-desc">Flashcards intelligentes pour mémoriser le vocabulaire à long terme. Système de répétition espacée.</div><span class="res-tag tag-free">Gratuit</span> <span class="res-tag tag-app">App</span></div>
+    <div class="res-card"><div class="res-name">HelloTalk</div><div class="res-desc">Parler avec des natifs anglophones qui apprennent le français. Échange de langues.</div><span class="res-tag tag-free">Gratuit</span> <span class="res-tag tag-app">App</span></div>
+    <div class="res-card"><div class="res-name">Elsa Speak</div><div class="res-desc">Améliore ta prononciation avec l'IA. Parfait pour l'accent et les sons difficiles.</div><span class="res-tag tag-app">App</span></div>
+  </div>
+
+  <div style="font-size:12px;color:var(--muted);margin:14px 0 10px;font-weight:500">SITES WEB GRATUITS</div>
+  <div class="res-grid">
+    <div class="res-card"><div class="res-name">BBC Learning English</div><div class="res-desc">6 Minute English — épisodes courts sur des sujets variés. Transcriptions disponibles.</div><span class="res-tag tag-free">Gratuit</span> <span class="res-tag tag-site">Site</span></div>
+    <div class="res-card"><div class="res-name">VOA Learning English</div><div class="res-desc">Actualités en anglais simplifié. Parfait pour le niveau A2-B1.</div><span class="res-tag tag-free">Gratuit</span> <span class="res-tag tag-site">Site</span></div>
+    <div class="res-card"><div class="res-name">British Council</div><div class="res-desc">Exercices de grammaire et de compréhension. Très structuré par niveau.</div><span class="res-tag tag-free">Gratuit</span> <span class="res-tag tag-site">Site</span></div>
+    <div class="res-card"><div class="res-name">Lyrics Training</div><div class="res-desc">Apprends l'anglais avec les paroles de tes chansons préférées. Fun et efficace.</div><span class="res-tag tag-free">Gratuit</span> <span class="res-tag tag-site">Site</span></div>
+  </div>
+
+  <div style="font-size:12px;color:var(--muted);margin:14px 0 10px;font-weight:500">YOUTUBE</div>
+  <div class="res-grid">
+    <div class="res-card"><div class="res-name">English with Lucy</div><div class="res-desc">Prononciation, vocabulaire, grammaire. Cours clairs et bien expliqués.</div><span class="res-tag tag-free">Gratuit</span> <span class="res-tag tag-yt">YouTube</span></div>
+    <div class="res-card"><div class="res-name">Rachel's English</div><div class="res-desc">Spécialisée prononciation américaine. Parfait pour avoir un accent clair.</div><span class="res-tag tag-free">Gratuit</span> <span class="res-tag tag-yt">YouTube</span></div>
+    <div class="res-card"><div class="res-name">TED-Ed</div><div class="res-desc">Conférences courtes sur tout. Sous-titres disponibles. Culture + anglais en même temps.</div><span class="res-tag tag-free">Gratuit</span> <span class="res-tag tag-yt">YouTube</span></div>
+    <div class="res-card"><div class="res-name">Spoken English</div><div class="res-desc">Dialogues du quotidien en anglais. Parfait pour comprendre l'anglais naturel parlé.</div><span class="res-tag tag-free">Gratuit</span> <span class="res-tag tag-yt">YouTube</span></div>
+  </div>
+
+  <div style="font-size:12px;color:var(--muted);margin:14px 0 10px;font-weight:500">SÉRIES & FILMS RECOMMANDÉS</div>
+  <div class="card">
+    <div class="row-item"><div class="row-dot" style="background:var(--blue)"></div><span><strong style="color:var(--text)">Niveau A2</strong> — Peppa Pig (oui vraiment !), Dora the Explorer, Slow English podcasts</span></div>
+    <div class="row-item"><div class="row-dot" style="background:var(--blue)"></div><span><strong style="color:var(--text)">Niveau B1</strong> — Friends (avec sous-titres anglais), The Simple Life, documentaires BBC</span></div>
+    <div class="row-item"><div class="row-dot" style="background:var(--blue)"></div><span><strong style="color:var(--text)">Niveau B2</strong> — The Crown, Suits, How I Met Your Mother, podcasts TED</span></div>
+    <div class="row-item"><div class="row-dot" style="background:var(--gold)"></div><span><strong style="color:var(--text)">Niveau C1</strong> — Tout sans sous-titres. Podcasts natifs, interviews, news CNN/BBC</span></div>
+  </div>
+</div>`;}
+
+const vocabList=[
+  {en:'Resilience',fr:'Résilience — capacité à surmonter',ex:'Her resilience helped her succeed despite all challenges.'},
+  {en:'Determination',fr:'Détermination — volonté ferme',ex:'With determination, she learned to code in 6 months.'},
+  {en:'Knowledge',fr:'Connaissance — savoir acquis',ex:'Seek knowledge wherever it may be found.'},
+  {en:'Opportunity',fr:'Opportunité — chance favorable',ex:'Africa offers many opportunities for tech developers.'},
+  {en:'Achievement',fr:'Accomplissement — réussite',ex:'Getting her certification was a great achievement.'},
+  {en:'Confidence',fr:'Confiance en soi',ex:'She spoke with confidence during the interview.'},
+  {en:'Dedication',fr:'Dévouement — engagement total',ex:'Her dedication to learning sets her apart.'},
+  {en:'Perspective',fr:'Perspective — point de vue',ex:'Travel broadens your perspective on the world.'},
+  {en:'Ambitious',fr:'Ambitieux — qui vise haut',ex:'She is ambitious and hardworking.'},
+  {en:'Fluent',fr:'Courant — parler couramment',ex:'She became fluent in English in 9 months.'},
+];
+
+function pageAVocab(){return `<div id="a-vocab" class="page">
+  <div class="sec-title">Vocabulaire essentiel</div>
+  <div style="font-size:13px;color:var(--muted);margin-bottom:14px">Apprends 5 mots par jour. Lis la phrase exemple à voix haute.</div>
+  <div id="vocab-container"></div>
+  <div style="margin-top:12px;text-align:center">
+    <span style="font-size:12px;color:var(--muted)" id="vocab-count"></span>
+  </div>
+</div>`;}
+
+function renderAVocab(){
+  const c=document.getElementById('vocab-container');
+  if(!c)return;
+  c.innerHTML=vocabList.map((v,i)=>`
+    <div class="vocab-card">
+      <div class="vocab-en">${v.en}</div>
+      <div class="vocab-fr">${v.fr}</div>
+      <div class="vocab-ex">${v.ex}</div>
+    </div>`).join('');
+  document.getElementById('vocab-count').textContent=vocabList.length+' mots · Reviens chaque semaine pour en apprendre de nouveaux';
+}
+
+const quizData=[
+  {q:'What is the correct sentence?',opts:['She go to school','She goes to school','She going to school','She gone to school'],ans:1},
+  {q:'Choose the right word: "I ___ to Dakar yesterday."',opts:['go','goes','went','going'],ans:2},
+  {q:'What does "resilience" mean?',opts:['Faiblesse','Résilience / Force intérieure','Tristesse','Rapidité'],ans:1},
+  {q:'How do you say "Je suis étudiante" in English?',opts:['I am student','I is a student','I am a student','I be student'],ans:2},
+  {q:'Choose the correct form: "She ___ studying English for 3 months."',opts:['is','has been','have been','was'],ans:1},
+];
+let currentQ=0;let quizDone=false;
+
+function pageAQuiz(){return `<div id="a-quiz" class="page">
+  <div class="sec-title">Quiz — Teste ton niveau</div>
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-num" style="color:var(--blue)" id="q-score">0</div><div class="stat-label">Score</div></div>
+    <div class="stat-card"><div class="stat-num" style="color:var(--gold)" id="q-total">0</div><div class="stat-label">Questions</div></div>
+    <div class="stat-card"><div class="stat-num" style="color:var(--green)" id="q-pct">0%</div><div class="stat-label">Réussite</div></div>
+  </div>
+  <div class="card" id="quiz-box">
+    <div id="quiz-content"></div>
+  </div>
+</div>`;}
+
+function renderAQuiz(){
+  const c=document.getElementById('quiz-content');
+  if(!c)return;
+  if(currentQ>=quizData.length){
+    const pct=Math.round((appState.quizScore/quizData.length)*100);
+    c.innerHTML=`<div style="text-align:center;padding:10px">
+      <div style="font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--gold);margin-bottom:8px">Quiz terminé !</div>
+      <div style="font-size:15px;color:var(--text);margin-bottom:16px">${appState.quizScore} / ${quizData.length} — ${pct}%</div>
+      <div style="font-size:13px;color:var(--muted);margin-bottom:16px">${pct>=80?'Excellent travail ! Tu maîtrises bien ces bases.':pct>=60?'Bon travail ! Continue à pratiquer.':'Continue à étudier, tu vas y arriver !'}</div>
+      <button class="btn-blue" onclick="restartQuiz()">Recommencer</button>
+    </div>`;
+    return;
+  }
+  const q=quizData[currentQ];
+  c.innerHTML=`
+    <div style="font-size:11px;color:var(--muted);margin-bottom:10px">Question ${currentQ+1} / ${quizData.length}</div>
+    <div class="quiz-q">${q.q}</div>
+    <div class="quiz-opts">
+      ${q.opts.map((o,i)=>`<button class="quiz-opt" onclick="answerQuiz(${i},${q.ans},this)">${o}</button>`).join('')}
+    </div>`;
+  updateQuizStats();
+}
+
+function answerQuiz(chosen,correct,btn){
+  document.querySelectorAll('.quiz-opt').forEach(b=>b.disabled=true);
+  if(chosen===correct){
+    btn.classList.add('correct');
+    appState.quizScore++;appState.quizTotal++;
+  } else {
+    btn.classList.add('wrong');
+    appState.quizTotal++;
+    document.querySelectorAll('.quiz-opt')[correct].classList.add('correct');
+  }
+  save();updateQuizStats();
+  setTimeout(()=>{currentQ++;renderAQuiz();},1200);
+}
+
+function restartQuiz(){currentQ=0;appState.quizScore=0;appState.quizTotal=0;save();renderAQuiz();updateQuizStats();}
+function updateQuizStats(){
+  const s=document.getElementById('q-score');
+  const t=document.getElementById('q-total');
+  const p=document.getElementById('q-pct');
+  if(s)s.textContent=appState.quizScore;
+  if(t)t.textContent=appState.quizTotal;
+  if(p)p.textContent=appState.quizTotal>0?Math.round((appState.quizScore/appState.quizTotal)*100)+'%':'0%';
+}
+
+function pageAProgress(){return `<div id="a-progress" class="page">
+  <div class="sec-title">Mes progrès en anglais</div>
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-num" style="color:var(--blue)" id="ap-streak">${appState.streak}</div><div class="stat-label">Jours de suite</div></div>
+    <div class="stat-card"><div class="stat-num" style="color:var(--gold)" id="ap-words">${appState.wordsLearned}</div><div class="stat-label">Mots appris</div></div>
+    <div class="stat-card"><div class="stat-num" style="color:var(--green)" id="ap-level">A1</div><div class="stat-label">Niveau actuel</div></div>
+  </div>
+  <div class="card" style="margin-bottom:12px">
+    <div style="font-size:13px;font-weight:500;margin-bottom:14px">Les 4 compétences</div>
+    ${['listening:Compréhension orale','speaking:Expression orale','reading:Compréhension écrite','writing:Expression écrite'].map(d=>{
+      const[id,label]=d.split(':');
+      const v=appState.progress[id]||0;
+      return`<div class="progress-row" style="margin-bottom:12px">
+        <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:4px">
+          <span>${label}</span><span id="pp-${id}">${v}%</span>
+        </div>
+        <div class="prog-bar-wrap"><div class="prog-fill" id="pb-${id}" style="width:${v}%;background:var(--blue)"></div></div>
+      </div>`;
+    }).join('')}
+  </div>
+  <div class="card">
+    <div style="font-size:13px;font-weight:500;margin-bottom:12px">Mettre à jour</div>
+    <div id="a-sliders"></div>
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <button class="btn-blue" onclick="saveAProgress()" style="flex:1">Enregistrer</button>
+    </div>
+  </div>
+</div>`;}
+
+function renderAProgress(){
+  const c=document.getElementById('a-sliders');
+  if(!c)return;
+  const fields=['listening:Compréhension orale','speaking:Expression orale','reading:Compréhension écrite','writing:Expression écrite'];
+  c.innerHTML=fields.map(d=>{
+    const[id,label]=d.split(':');
+    const v=appState.progress[id]||0;
+    return`<div style="margin-bottom:14px">
+      <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:6px">
+        <span>${label}</span><span id="sv-${id}">${v}%</span>
+      </div>
+      <input type="range" min="0" max="100" step="1" value="${v}"
+        oninput="document.getElementById('sv-${id}').textContent=this.value+'%';appState.progress['${id}']=parseInt(this.value)">
+    </div>`;
+  }).join('');
+}
+
+function saveAProgress(){
+  const total=Object.values(appState.progress).reduce((a,b)=>a+b,0);
+  const avg=Math.round(total/Object.keys(appState.progress).length);
+  const lvl=avg<20?'A1':avg<40?'A2':avg<60?'B1':avg<80?'B2':'C1';
+  const el=document.getElementById('ap-level');
+  if(el)el.textContent=lvl;
+  ['listening','speaking','reading','writing'].forEach(id=>{
+    const v=appState.progress[id]||0;
+    const pb=document.getElementById('pb-'+id);
+    const pp=document.getElementById('pp-'+id);
+    if(pb)pb.style.width=v+'%';
+    if(pp)pp.textContent=v+'%';
+  });
+  save();alert('Progrès enregistrés ✓');
+}
+
+const weekChecks=[
+  {id:'wc1',text:'Duolingo 7 jours de suite cette semaine'},
+  {id:'wc2',text:'35 nouveaux mots appris (5 par jour)'},
+  {id:'wc3',text:'30 min d\'écoute en anglais chaque jour'},
+  {id:'wc4',text:'Journal écrit en anglais (au moins 3 jours)'},
+  {id:'wc5',text:'Une vidéo YouTube en anglais regardée'},
+  {id:'wc6',text:'Un exercice de grammaire complété'},
+  {id:'wc7',text:'Lu un article court en anglais'},
+];
+
+function renderAChecks(){
+  const c=document.getElementById('week-checks');
+  if(!c)return;
+  let done=0;
+  c.innerHTML=weekChecks.map(h=>{
+    const checked=!!appState.checks[h.id];
+    if(checked)done++;
+    return`<div class="check-item">
+      <div class="check-box ${checked?'done':''}" onclick="toggleCheck('${h.id}')"></div>
+      <span class="check-text ${checked?'done':''}">${h.text}</span>
+    </div>`;
+  }).join('');
+}
+
+function toggleCheck(id){
+  appState.checks[id]=!appState.checks[id];
+  if(appState.checks[id])appState.wordsLearned++;
+  save();renderAChecks();
+  const ws=document.getElementById('ap-words');
+  if(ws)ws.textContent=appState.wordsLearned;
+}
+function resetChecks(){appState.checks={};save();renderAChecks();}
+
+// ============ SITE B — CULTURE & COMMUNICATION ============
+function renderSiteB(){
+  document.getElementById('hero-content').innerHTML=`
+    <div class="hero-title" style="color:var(--teal-light)">Culture & Communication</div>
+    <div class="hero-sub">Ouvrir ton regard sur le monde — histoire, sciences, art, économie, rhétorique</div>
+    <span class="hero-badge" style="background:rgba(45,155,138,.15);color:var(--teal-light);border:0.5px solid var(--teal)">Curiosité · Ouverture · Expression</span>`;
+
+  document.getElementById('main-nav').innerHTML=`
+    <button class="nav-btn active" onclick="showPage('b-culture',this,'b')">Culture</button>
+    <button class="nav-btn" onclick="showPage('b-comm',this,'b')">Communication</button>
+    <button class="nav-btn" onclick="showPage('b-vocab',this,'b')">Vocabulaire</button>
+    <button class="nav-btn" onclick="showPage('b-lecture',this,'b')">Lectures</button>
+    <button class="nav-btn" onclick="showPage('b-journal',this,'b')">Journal</button>
+    <button class="nav-btn" onclick="showPage('b-progress',this,'b')">Progrès</button>`;
+
+  document.getElementById('pages-container').innerHTML=`
+    ${pageBCulture()}${pageBComm()}${pageBVocab()}${pageBLecture()}${pageBJournal()}${pageBProgress()}`;
+
+  document.getElementById('b-culture').classList.add('active');
+  renderBProgress();renderBJournal();
+}
+
+function pageBCulture(){return `<div id="b-culture" class="page">
+  <div class="sec-title">Explorer le monde</div>
+  <div style="font-size:13px;color:var(--muted);margin-bottom:14px">Clique sur un domaine pour voir le plan d'apprentissage</div>
+  <div class="culture-grid">
+    <div class="culture-card" onclick="showCultureDetail('histoire')">
+      <div class="culture-icon">🏛️</div>
+      <div class="culture-name">Histoire du monde</div>
+      <div class="culture-sub">Afrique, Islam, civilisations</div>
+    </div>
+    <div class="culture-card" onclick="showCultureDetail('geo')">
+      <div class="culture-icon">🌍</div>
+      <div class="culture-name">Géographie</div>
+      <div class="culture-sub">Pays, capitales, enjeux</div>
+    </div>
+    <div class="culture-card" onclick="showCultureDetail('science')">
+      <div class="culture-icon">🔬</div>
+      <div class="culture-name">Sciences</div>
+      <div class="culture-sub">Tech, biologie, astronomie</div>
+    </div>
+    <div class="culture-card" onclick="showCultureDetail('art')">
+      <div class="culture-icon">🎨</div>
+      <div class="culture-name">Art & Mode</div>
+      <div class="culture-sub">Design, mode africaine, art</div>
+    </div>
+    <div class="culture-card" onclick="showCultureDetail('economie')">
+      <div class="culture-icon">💰</div>
+      <div class="culture-name">Économie</div>
+      <div class="culture-sub">Monde, Afrique, startups</div>
+    </div>
+    <div class="culture-card" onclick="showCultureDetail('philo')">
+      <div class="culture-icon">🤔</div>
+      <div class="culture-name">Philo & Spiritualité</div>
+      <div class="culture-sub">Pensée critique, foi, sens</div>
+    </div>
+  </div>
+  <div class="card" id="culture-detail" style="display:none"></div>
+</div>`;}
+
+const cultureDetails={
+  histoire:{title:'Histoire du monde',color:'var(--teal)',items:['Commence par l\'histoire de l\'Afrique précoloniale — les grands empires : Mali, Songhaï, Ghana','L\'empire islamique et sa contribution à la science, aux mathématiques, à la médecine','L\'histoire du Sénégal — de la colonisation à l\'indépendance','Les grandes civilisations : Égypte ancienne, Grèce, Rome, Perse','Histoire moderne : les deux guerres mondiales et leurs impacts sur l\'Afrique','Ressource : chaîne YouTube "Nota Bene" (fr) + "Crash Course History" (en)']},
+  geo:{title:'Géographie mondiale',color:'var(--teal)',items:['Les 54 pays d\'Afrique — capitales, drapeaux, langues, économies','Les grandes régions du monde et leurs enjeux géopolitiques','Le changement climatique et ses effets sur l\'Afrique de l\'Ouest','Les flux migratoires et économiques mondiaux','Géopolitique : pourquoi certains pays sont riches et d\'autres pauvres ?','Ressource : GeoGuessr (jeu de géo) + Atlasocio.com']},
+  science:{title:'Sciences & Technologie',color:'var(--teal)',items:['Les bases de l\'astronomie — comment fonctionne l\'univers, les étoiles, les planètes','Biologie humaine — comment notre corps apprend et mémorise','Intelligence artificielle — ce que c\'est vraiment et ses impacts sur l\'Afrique','Environnement et développement durable — les enjeux pour le Sénégal','Les grandes découvertes scientifiques qui ont changé le monde','Ressource : "Kurzgesagt" YouTube + "Science étonnante" YouTube (fr)']},
+  art:{title:'Art, Design & Mode',color:'var(--teal)',items:['Histoire de la mode africaine — du boubou au fashion week de Dakar','Les grands designers africains : Imane Ayissi, Christie Brown, Mimi Plange','Les mouvements artistiques majeurs : Renaissance, Modernisme, Art contemporain africain','Initiation au design graphique — les principes de base (couleur, typographie, espace)','Fashion tech : comment la tech transforme la mode (impression 3D, IA dans le design)','Ressource : "Vogue Africa" + documentaires Netflix sur la mode']},
+  economie:{title:'Économie & Business',color:'var(--teal)',items:['Les bases de l\'économie — offre, demande, inflation, PIB','L\'économie africaine — les pays qui émergent et pourquoi','Le secteur tech en Afrique : les licornes africaines (Flutterwave, Andela, Wave)','Comprendre la finance personnelle — épargne, investissement, budget','Les modèles d\'entreprises qui marchent en Afrique','Ressource : "Afrik21" + podcast "Sésame" sur l\'entrepreneuriat africain']},
+  philo:{title:'Philosophie & Spiritualité',color:'var(--teal)',items:['Les grandes questions philosophiques — qui suis-je ? quel est le sens de la vie ?','La pensée critique — comment raisonner sans être manipulé','La philosophie africaine : Ubuntu ("Je suis parce que nous sommes")','L\'éthique islamique et son rapport au savoir et à la connaissance','Les stoïciens — Marc Aurèle, Épictète : comment garder la paix intérieure','Ressource : "Philosophie Magazine" + livres de Souleymane Bachir Diagne']},
+};
+
+function showCultureDetail(key){
+  const d=cultureDetails[key];
+  const box=document.getElementById('culture-detail');
+  box.style.display='block';
+  box.innerHTML=`
+    <div style="font-family:'Cormorant Garamond',serif;font-size:17px;color:${d.color};margin-bottom:12px;font-weight:600">${d.title}</div>
+    ${d.items.map(item=>`<div class="row-item"><div class="row-dot" style="background:var(--teal)"></div><span>${item}</span></div>`).join('')}`;
+  box.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function pageBComm(){return `<div id="b-comm" class="page">
+  <div class="sec-title">Communication & Expression</div>
+  <div style="font-size:13px;color:var(--muted);margin-bottom:14px">Parler avec impact, écouter avec intelligence, convaincre avec grâce</div>
+
+  <div class="card" style="margin-bottom:12px">
+    <div style="font-family:'Cormorant Garamond',serif;font-size:16px;color:var(--teal-light);margin-bottom:10px">Les 5 piliers de la communication</div>
+    <div class="row-item"><div class="row-dot" style="background:var(--teal)"></div><span><strong style="color:var(--text)">L\'écoute active</strong> — Écouter pour comprendre, pas pour répondre. Regarder la personne, reformuler ce qu'elle dit.</span></div>
+    <div class="row-item"><div class="row-dot" style="background:var(--teal)"></div><span><strong style="color:var(--text)">La clarté</strong> — Une idée à la fois. Des phrases courtes. Des exemples concrets. Pas de jargon inutile.</span></div>
+    <div class="row-item"><div class="row-dot" style="background:var(--teal)"></div><span><strong style="color:var(--text)">La confiance</strong> — Voix posée, contact visuel, posture droite. Même si tu n'es pas sûre — fais semblant jusqu'à ce que ce soit vrai.</span></div>
+    <div class="row-item"><div class="row-dot" style="background:var(--teal)"></div><span><strong style="color:var(--text)">L\'empathie</strong> — Se mettre à la place de l'autre. Comprendre son contexte avant de juger ou de répondre.</span></div>
+    <div class="row-item"><div class="row-dot" style="background:var(--teal)"></div><span><strong style="color:var(--text)">La persuasion</strong> — Logos (arguments), Ethos (crédibilité), Pathos (émotion). Les 3 outils d'Aristote.</span></div>
+  </div>
+
+  <div class="card" style="margin-bottom:12px">
+    <div style="font-family:'Cormorant Garamond',serif;font-size:16px;color:var(--teal-light);margin-bottom:10px">Exercices quotidiens</div>
+    <div class="row-item"><div class="row-dot" style="background:var(--teal)"></div><span>Parle de ta journée à voix haute pendant 2 minutes — en français, anglais, ou wolof</span></div>
+    <div class="row-item"><div class="row-dot" style="background:var(--teal)"></div><span>Chaque jour, lis un article et résume-le en 3 phrases à quelqu'un (ou à toi-même)</span></div>
+    <div class="row-item"><div class="row-dot" style="background:var(--teal)"></div><span>Enregistre ta voix 1 min/jour — écoute, améliore ton rythme et ta clarté</span></div>
+    <div class="row-item"><div class="row-dot" style="background:var(--teal)"></div><span>Pose une question intelligente par jour dans ton cours d'anglais</span></div>
+    <div class="row-item"><div class="row-dot" style="background:var(--teal)"></div><span>Regarde un TED Talk par semaine et note la technique de communication du speaker</span></div>
+  </div>
+
+  <div class="card">
+    <div style="font-family:'Cormorant Garamond',serif;font-size:16px;color:var(--teal-light);margin-bottom:10px">Ressources communication</div>
+    <div class="row-item"><div class="row-dot" style="background:var(--teal)"></div><span>TED.com — les meilleures conférences au monde. Commence par "Your body language may shape who you are" de Amy Cuddy</span></div>
+    <div class="row-item"><div class="row-dot" style="background:var(--teal)"></div><span>Livre : "Comment se faire des amis" de Dale Carnegie — le classique de la communication</span></div>
+    <div class="row-item"><div class="row-dot" style="background:var(--teal)"></div><span>Podcast : "La voix est libre" — apprendre à parler en public en français</span></div>
+    <div class="row-item"><div class="row-dot" style="background:var(--teal)"></div><span>YouTube : "Charisma on Command" — analyse des grands communicateurs</span></div>
+  </div>
+</div>`;}
+
+const bVocabList=[
+  {mot:'Perspicace',def:'Qui comprend rapidement, qui voit ce que d\'autres ne voient pas',ex:'Une analyste perspicace repère les tendances avant les autres.'},
+  {mot:'Résilience',def:'Capacité à surmonter les épreuves et à se reconstruire',ex:'La résilience des entrepreneurs africains est remarquable.'},
+  {mot:'Nuancer',def:'Apporter des distinctions subtiles à une idée, éviter les généralités',ex:'Il faut nuancer cette affirmation — tout n\'est pas si simple.'},
+  {mot:'Paradigme',def:'Cadre de pensée dominant dans une époque ou un domaine',ex:'Le numérique a changé le paradigme de l\'économie mondiale.'},
+  {mot:'Bienveillance',def:'Disposition favorable et douce envers les autres',ex:'La bienveillance crée des environnements où les gens osent apprendre.'},
+  {mot:'Autonomie',def:'Capacité à se gouverner soi-même, à prendre ses propres décisions',ex:'L\'autonomie financière donne une véritable liberté de choix.'},
+  {mot:'Empathie',def:'Capacité à se mettre à la place d\'autrui et ressentir ses émotions',ex:'L\'empathie est la base de toute bonne communication.'},
+  {mot:'Lucidité',def:'Clarté d\'esprit, capacité à voir la réalité sans illusions',ex:'La lucidité est un don rare — beaucoup préfèrent se voiler la face.'},
+];
+
+function pageBVocab(){return `<div id="b-vocab" class="page">
+  <div class="sec-title">Vocabulaire global & Culture</div>
+  <div style="font-size:13px;color:var(--muted);margin-bottom:14px">Des mots qui enrichissent ta pensée et ta façon de t'exprimer</div>
+  <div id="b-vocab-container"></div>
+  <div style="margin-top:16px">
+    <div class="card" style="background:rgba(45,155,138,.08);border-color:var(--teal)">
+      <div style="font-size:13px;color:var(--teal-light);font-weight:500;margin-bottom:8px">💡 Astuce mémorisation</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.6">Pour chaque mot : lis-le, dis-le à voix haute, écris une phrase avec, et utilise-le dans une conversation dans la journée. C'est la méthode la plus efficace.</div>
+    </div>
+  </div>
+</div>`;}
+
+function pageBLecture(){return `<div id="b-lecture" class="page">
+  <div class="sec-title">Lectures recommandées</div>
+
+  <div style="font-size:12px;color:var(--muted);margin-bottom:10px;font-weight:500">LIVRES ESSENTIELS</div>
+  <div class="card">
+    <div class="row-item"><div class="row-dot" style="background:var(--teal)"></div><span><strong style="color:var(--text)">Americanah</strong> — Chimamanda Ngozi Adichie. Une Nigériane en Amérique. Identité, race, féminisme. Disponible en français.</span></div>
+    <div class="row-item"><div class="row-dot" style="background:var(--teal)"></div><span><strong style="color:var(--text)">Les bouts de bois de Dieu</strong> — Sembène Ousmane. L'histoire des cheminots sénégalais. Un classique.</span></div>
+    <div class="row-item"><div class="row-dot" style="background:var(--teal)"></div><span><strong style="color:var(--text)">L'Alchimiste</strong> — Paulo Coelho. Suivre son rêve malgré les obstacles. Simple et puissant.</span></div>
+    <div class="row-item"><div class="row-dot" style="background:var(--teal)"></div><span><strong style="color:var(--text)">Atomic Habits</strong> — James Clear. Comment construire de bonnes habitudes. Le livre qu'il te faut maintenant.</span></div>
+    <div class="row-item"><div class="row-dot" style="background:var(--teal)"></div><span><strong style="color:var(--text)">Lean In</strong> — Sheryl Sandberg. Les femmes, le travail, et la volonté de réussir. En français aussi.</span></div>
+  </div>
+
+  <div style="font-size:12px;color:var(--muted);margin:14px 0 10px;font-weight:500">MÉDIAS À SUIVRE</div>
+  <div class="card">
+    <div class="row-item"><div class="row-dot" style="background:var(--teal)"></div><span><strong style="color:var(--text)">Jeune Afrique</strong> — Le meilleur magazine d'actualité africaine. jeuneafrique.com</span></div>
+    <div class="row-item"><div class="row-dot" style="background:var(--teal)"></div><span><strong style="color:var(--text)">TechCabal</strong> — Tech africaine en anglais. Parfait pour l'anglais + la culture tech.</span></div>
+    <div class="row-item"><div class="row-dot" style="background:var(--teal)"></div><span><strong style="color:var(--text)">RFI Monde</strong> — Actualité mondiale en français simple. rfi.fr</span></div>
+    <div class="row-item"><div class="row-dot" style="background:var(--teal)"></div><span><strong style="color:var(--text)">The Guardian Africa</strong> — Actualité africaine en anglais. Niveau B2.</span></div>
+  </div>
+
+  <div style="font-size:12px;color:var(--muted);margin:14px 0 10px;font-weight:500">DOCUMENTAIRES</div>
+  <div class="card">
+    <div class="row-item"><div class="row-dot" style="background:var(--teal)"></div><span>13th (Netflix) — Racisme systémique aux USA. Sous-titres disponibles.</span></div>
+    <div class="row-item"><div class="row-dot" style="background:var(--teal)"></div><span>Abstract: The Art of Design (Netflix) — Les grands designers du monde.</span></div>
+    <div class="row-item"><div class="row-dot" style="background:var(--teal)"></div><span>Explained (Netflix) — Chaque épisode explique un sujet du monde en 20 min.</span></div>
+    <div class="row-item"><div class="row-dot" style="background:var(--teal)"></div><span>Continent Africa (YouTube) — Histoire et culture africaine. En français.</span></div>
+  </div>
+</div>`;}
+
+function pageBJournal(){return `<div id="b-journal" class="page">
+  <div class="sec-title">Mon journal de pensées</div>
+  <div class="card" style="margin-bottom:12px">
+    <div style="font-size:12px;color:var(--muted);margin-bottom:8px;font-style:italic">Qu'as-tu appris aujourd'hui ? Sur le monde, sur toi, sur les autres ?</div>
+    <textarea class="journal-area" id="b-journal-input" placeholder="Écris librement..."></textarea>
+    <button class="btn-teal" onclick="saveBJournal()">Enregistrer</button>
+  </div>
+  <div id="b-journal-entries"></div>
+</div>`;}
+
+function saveBJournal(){
+  const t=document.getElementById('b-journal-input').value.trim();
+  if(!t)return;
+  const now=new Date();
+  const days=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
+  const months=['jan','fév','mar','avr','mai','juin','juil','août','sep','oct','nov','déc'];
+  const d=days[now.getDay()]+' '+now.getDate()+' '+months[now.getMonth()]+' à '+now.getHours()+'h'+String(now.getMinutes()).padStart(2,'0');
+  appState.journal.unshift({date:d,text:t,site:'b'});
+  if(appState.journal.length>30)appState.journal.pop();
+  document.getElementById('b-journal-input').value='';
+  save();renderBJournal();
+}
+
+function renderBJournal(){
+  const c=document.getElementById('b-journal-entries');
+  if(!c)return;
+  const entries=appState.journal.filter(e=>e.site==='b');
+  if(!entries.length){c.innerHTML='<div style="font-size:13px;color:var(--muted);text-align:center;padding:20px">Pas encore d\'entrées. Écris ta première réflexion ! 🌍</div>';return;}
+  c.innerHTML=entries.map(e=>`
+    <div class="journal-entry" style="border-left-color:var(--teal)">
+      <div class="entry-date">${e.date}</div>
+      <div class="entry-text">${e.text.replace(/\n/g,'<br>')}</div>
+    </div>`).join('');
+}
+
+function pageBProgress(){return `<div id="b-progress" class="page">
+  <div class="sec-title">Mes progrès culturels</div>
+  <div class="card" style="margin-bottom:12px">
+    <div style="font-size:13px;font-weight:500;margin-bottom:14px">Domaines explorés</div>
+    ${Object.keys(cultureDetails).map(key=>{
+      const v=appState.cProgress[key]||0;
+      const names={histoire:'Histoire du monde',geo:'Géographie',science:'Sciences & Tech',art:'Art & Mode',economie:'Économie',philo:'Philo & Spiritualité'};
+      return`<div style="margin-bottom:12px">
+        <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:4px">
+          <span>${names[key]}</span><span id="cp-${key}">${v}%</span>
+        </div>
+        <div class="prog-bar-wrap"><div class="prog-fill" id="cpb-${key}" style="width:${v}%;background:var(--teal)"></div></div>
+      </div>`;
+    }).join('')}
+  </div>
+  <div class="card">
+    <div style="font-size:13px;font-weight:500;margin-bottom:12px">Mettre à jour</div>
+    <div id="b-sliders"></div>
+    <button class="btn-teal" onclick="saveBProgress()" style="margin-top:12px;width:100%">Enregistrer</button>
+  </div>
+</div>`;}
+
+function renderBProgress(){
+  const c=document.getElementById('b-sliders');
+  if(!c)return;
+  const names={histoire:'Histoire du monde',geo:'Géographie',science:'Sciences & Tech',art:'Art & Mode',economie:'Économie',philo:'Philo & Spiritualité'};
+  c.innerHTML=Object.keys(cultureDetails).map(key=>{
+    const v=appState.cProgress[key]||0;
+    return`<div style="margin-bottom:14px">
+      <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:6px">
+        <span>${names[key]}</span><span id="bsv-${key}">${v}%</span>
+      </div>
+      <input type="range" min="0" max="100" step="1" value="${v}" style="accent-color:var(--teal)"
+        oninput="document.getElementById('bsv-${key}').textContent=this.value+'%';appState.cProgress['${key}']=parseInt(this.value)">
+    </div>`;
+  }).join('');
+}
+
+function saveBProgress(){
+  Object.keys(cultureDetails).forEach(key=>{
+    const v=appState.cProgress[key]||0;
+    const pb=document.getElementById('cpb-'+key);
+    const pp=document.getElementById('cp-'+key);
+    if(pb)pb.style.width=v+'%';
+    if(pp)pp.textContent=v+'%';
+  });
+  save();alert('Progrès enregistrés ✓');
+}
+
+function renderBVocab(){
+  const c=document.getElementById('b-vocab-container');
+  if(!c)return;
+  c.innerHTML=bVocabList.map(v=>`
+    <div class="vocab-card" style="border-left:2px solid var(--teal)">
+      <div class="vocab-en" style="color:var(--teal-light)">${v.mot}</div>
+      <div class="vocab-fr">${v.def}</div>
+      <div class="vocab-ex">${v.ex}</div>
+    </div>`).join('');
+}
+
+// ============ INIT ============
+load();
+renderSiteA();
+document.getElementById('main-app').className='app site-a';
+
+// Render B vocab when page B is loaded
+const origSwitchB=switchSite;
+</script>
+</body>
+</html>
